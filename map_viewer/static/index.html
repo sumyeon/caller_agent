@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Map viewer — oneday3</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <header class="toolbar">
+      <label>
+        제품 모델
+        <select id="filter-model"></select>
+      </label>
+      <label>
+        #53 에러 적합도
+        <select id="filter-g53"></select>
+      </label>
+      <label>
+        부적합 추정 원인
+        <select id="filter-cat"></select>
+      </label>
+      <label style="flex-direction: row; align-items: center; gap: 0.35rem">
+        <input type="checkbox" id="filter-memo-only" />
+        메모 있는 맵만
+      </label>
+      <div class="nav-cluster">
+        <button type="button" id="btn-prev" title="Prev (← / ↑)">◀</button>
+        <button type="button" id="btn-next" title="Next (→ / ↓)">▶</button>
+        <span id="nav-label" style="font-size: 0.85rem; color: var(--muted)">—</span>
+      </div>
+      <label>
+        index (1-based)
+        <input type="text" id="jump-input" size="6" placeholder="#" title="숫자 입력 후 Enter" />
+      </label>
+      <div class="hint">
+        키보드: ← → 또는 ↑ ↓ 이동 · 숫자로 번호 입력 후 Enter · 포커스가 입력창에 있을 때는
+        이동 단축키 비활성
+      </div>
+    </header>
+    <main class="layout-main">
+      <section class="stage-map" id="stage-map">
+        <div class="map-controls">
+          <button type="button" id="zoom-out" title="축소">−</button>
+          <button type="button" id="zoom-reset" title="화면에 맞춤">⌂</button>
+          <button type="button" id="zoom-in" title="확대">+</button>
+          <span class="zoom-hint">이미지 영역에서 마우스 휠 = 확대/축소 · 드래그 = 이동 · 세로 구분선 드래그 = 좌우 비율</span>
+        </div>
+        <div class="map-viewport" id="map-viewport">
+          <div class="map-transform" id="map-transform">
+            <img id="map-img" alt="map preview" src="/static/placeholder.png" draggable="false" />
+          </div>
+        </div>
+        <div class="path-note" id="path-note"></div>
+      </section>
+      <div
+        class="layout-resizer"
+        id="layout-resizer"
+        role="separator"
+        aria-orientation="vertical"
+        aria-label="텍스트와 이미지 영역 너비 조절"
+      ></div>
+      <section class="stage-text">
+        <div class="text-stack">
+          <div class="text-panel">
+            <h3> 맵 청소 분석, 맵 메타 정보</h3>
+            <pre id="upper-text"></pre>
+          </div>
+          <div class="text-panel">
+            <h3> 청소기 궤적 종료/차단 지점 분석 결과</h3>
+            <pre id="lower-text"></pre>
+          </div>
+          <div class="memo-panel">
+            <label for="memo-body">메모 (최대 1000자)</label>
+            <textarea id="memo-body" maxlength="1000"></textarea>
+            <div class="row">
+              <button type="button" id="btn-save-memo">저장</button>
+              <span class="status" id="memo-status"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

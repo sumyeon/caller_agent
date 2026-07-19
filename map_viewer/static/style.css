@@ -1,0 +1,293 @@
+:root {
+  --bg: #0f1117;
+  --panel: #161b26;
+  --border: #2a3344;
+  --text: #e6eaf2;
+  --muted: #8b97ab;
+  --accent: #5b8cff;
+  --ok: #3ecf8e;
+  --toolbar-h: 72px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+header.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-end;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: #12151d;
+}
+
+.toolbar label {
+  font-size: 0.75rem;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.toolbar select,
+.toolbar input[type="text"],
+.toolbar button {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.35rem 0.5rem;
+  border-radius: 4px;
+  min-width: 8rem;
+}
+
+.toolbar button {
+  cursor: pointer;
+  min-width: auto;
+}
+
+.toolbar button:hover {
+  border-color: var(--accent);
+}
+
+.toolbar .nav-cluster {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.toolbar .hint {
+  font-size: 0.7rem;
+  color: var(--muted);
+  max-width: 22rem;
+  line-height: 1.35;
+}
+
+/* 이미지:텍스트 = 2:1 (텍스트 1/3) — 구분선 드래그 시 인라인 grid-template-columns 로 덮어씀 */
+.layout-main {
+  display: grid;
+  width: 100%;
+  height: calc(100vh - var(--toolbar-h));
+  min-height: 0;
+  min-width: 0;
+  grid-template-columns: minmax(0, 2fr) 6px minmax(0, 1fr);
+  grid-template-rows: 1fr;
+}
+
+.layout-resizer {
+  grid-column: auto;
+  width: 6px;
+  min-width: 6px;
+  cursor: col-resize;
+  touch-action: none;
+  background: var(--border);
+  z-index: 2;
+  align-self: stretch;
+}
+
+.layout-resizer:hover,
+.layout-resizer.dragging {
+  background: var(--accent);
+}
+
+.stage-map {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  background: #0c0e14;
+  border-bottom: none;
+}
+
+.map-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+  padding: 0.25rem 0.5rem;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--border);
+  background: #12151d;
+}
+
+.map-controls button {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--text);
+  width: 2rem;
+  height: 1.75rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.map-controls button:hover {
+  border-color: var(--accent);
+}
+
+.zoom-hint {
+  font-size: 0.65rem;
+  color: var(--muted);
+  flex: 1;
+  min-width: 10rem;
+}
+
+.map-viewport {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+  cursor: grab;
+  touch-action: none;
+}
+
+.map-viewport.dragging {
+  cursor: grabbing;
+}
+
+.map-transform {
+  transform-origin: 0 0;
+  will-change: transform;
+  display: inline-block;
+}
+
+.map-transform img {
+  display: block;
+  max-width: none;
+  height: auto;
+  vertical-align: top;
+  border: 1px solid var(--border);
+  background: #05060a;
+}
+
+.path-note {
+  font-size: 0.7rem;
+  color: var(--muted);
+  padding: 0.35rem 0.75rem;
+  border-top: 1px solid var(--border);
+  word-break: break-all;
+  flex-shrink: 0;
+  max-height: 4.5rem;
+  overflow: auto;
+}
+
+.stage-text {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.text-stack {
+  flex: 1;
+  display: grid;
+  grid-template-rows: 1fr 1fr auto;
+  min-height: 0;
+  min-width: 0;
+}
+
+.text-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.text-panel h3 {
+  margin: 0;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: #12151d;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.text-panel pre {
+  margin: 0;
+  flex: 1;
+  overflow: auto;
+  padding: 0.5rem 0.75rem;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+.memo-panel {
+  border-top: 1px solid var(--border);
+  padding: 0.5rem 0.75rem;
+  background: #12151d;
+  flex-shrink: 0;
+}
+
+.memo-panel label {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.memo-panel textarea {
+  width: 100%;
+  margin-top: 0.35rem;
+  min-height: 3.5rem;
+  max-height: 8rem;
+  resize: vertical;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.8rem;
+  padding: 0.35rem;
+  border-radius: 4px;
+}
+
+.memo-panel .row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 0.35rem;
+}
+
+.memo-panel button {
+  background: var(--accent);
+  border: none;
+  color: #fff;
+  padding: 0.35rem 0.75rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.memo-panel .status {
+  font-size: 0.75rem;
+  color: var(--ok);
+}
+
+/* 매우 좁은 화면만 세로 스택 */
+@media (max-width: 560px) {
+  .layout-main {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: minmax(160px, 42vh) minmax(200px, 1fr);
+  }
+
+  .layout-resizer {
+    display: none;
+  }
+
+  .stage-map {
+    border-bottom: 1px solid var(--border);
+  }
+}

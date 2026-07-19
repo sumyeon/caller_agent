@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>가전 AS AI 상담 테스트</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-main">
+        <h1>가전 AS AI 상담 테스트</h1>
+        <p class="subtitle">메시지를 입력하면 AI 상담원과 대화할 수 있습니다.</p>
+      </div>
+      <div class="header-actions">
+        <div class="header-status">
+          <span id="statusDot" class="status-dot connecting"></span>
+          <span id="statusText">연결 중…</span>
+        </div>
+        <button type="button" id="newSessionBtn" class="btn" disabled>새 대화</button>
+      </div>
+    </header>
+
+    <details class="settings" id="settingsPanel">
+      <summary>고급 설정 (관리자용)</summary>
+      <label>
+        WebSocket 주소
+        <input id="wsUrl" type="text" spellcheck="false" readonly />
+      </label>
+      <label>
+        클라이언트 ID
+        <input id="clientId" type="text" spellcheck="false" />
+      </label>
+      <div class="settings-actions">
+        <button type="button" id="reconnectBtn" class="btn primary">다시 연결</button>
+      </div>
+      <p class="settings-hint" id="settingsHint"></p>
+    </details>
+
+    <main class="chat" id="chatLog" aria-live="polite"></main>
+
+    <footer class="composer">
+      <div class="quick-starts">
+        <button type="button" class="chip" data-text="상담 시작">상담 시작</button>
+        <button type="button" class="chip" data-text="로봇청소기 충전이 안 돼요">충전 안 됨</button>
+        <button type="button" class="chip" data-text="세탁기 배수가 안 돼요">배수 안 됨</button>
+        <button type="button" class="chip" data-text="사람 상담원 연결해 주세요">상담원 연결</button>
+      </div>
+      <form id="messageForm" class="message-form">
+        <textarea
+          id="messageInput"
+          rows="2"
+          placeholder="메시지를 입력하고 Enter 또는 전송 버튼을 누르세요."
+          disabled
+        ></textarea>
+        <button type="submit" id="sendBtn" class="btn primary" disabled>전송</button>
+      </form>
+    </footer>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
